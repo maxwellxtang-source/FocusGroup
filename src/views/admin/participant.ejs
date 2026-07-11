@@ -1,0 +1,126 @@
+<%- include('../partials/head') %>
+<%
+  function findMc(tr, num) { return tr ? tr.mcAnswers.find(a => a.questionNumber === num) : null; }
+  function findShort(tr, num) { return tr ? tr.shortAnswers.find(a => a.questionNumber === num) : null; }
+  function fmtScore(s) { return s ? `${s.mcScore}/${s.mcTotal} MC + ${s.shortScore}/${s.shortTotal} short = ${s.total}/${s.maxTotal}` : '—'; }
+%>
+<div class="container" style="max-width: 900px;">
+  <div class="top-nav">
+    <a href="/admin">← Back to dashboard</a>
+  </div>
+
+  <div class="card">
+    <span class="badge badge-<%= participant.group || 'A' %>"><%= participant.group ? `Group ${participant.group}` : 'Unassigned' %></span>
+    <h1><%= participant.code %></h1>
+    <p class="muted"><%= participant.name %><% if (participant.email) { %> · <%= participant.email %><% } %> · Subject: <%= participant.subject || '—' %></p>
+
+    <% if (participant.survey) { %>
+      <h3>Pre-screening survey</h3>
+      <p class="muted">
+        AI usage: <%= participant.survey.aiFrequency %> ·
+        BE familiarity: <%= participant.survey.beFamiliarity %>/5 ·
+        QM familiarity: <%= participant.survey.qmFamiliarity %>/5
+      </p>
+      <% if (participant.survey.aiExamplePrompt) { %>
+        <p class="muted">Example prompt: "<%= participant.survey.aiExamplePrompt %>"</p>
+      <% } %>
+    <% } %>
+
+    <% if (participant.group === 'C') { %>
+      <h3>Group C guide</h3>
+      <p class="muted">
+        Opened: <%= participant.guideView && participant.guideView.openedAt ? 'yes' : 'no' %> ·
+        Scrolled to end: <%= participant.guideView && participant.guideView.scrolledToEndAt ? 'yes' : 'no' %>
+      </p>
+    <% } %>
+
+    <h3>Scores</h3>
+    <table>
+      <tbody>
+        <tr><th>Pre-test</th><td><%= fmtScore(preScore) %></td></tr>
+        <tr><th>Post-test</th><td><%= fmtScore(postScore) %></td></tr>
+        <tr><th>Gain (post − pre)</th><td><%= gain === null ? '—' : gain %></td></tr>
+        <tr><th>Synthesis</th><td><%= fmtScore(synthScore) %></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <% function renderTest(label, tr, section) { %>
+    <div class="card">
+      <h2><%= label %> <% if (!tr.submittedAt) { %><span class="muted">(not submitted)</span><% } %></h2>
+      <% section.mc.forEach(q => { const a = findMc(tr, q.number); %>
+        <div class="mc-question">
+          <div class="mc-stem">
+            <%= q.number %>. <%= q.stem %>
+            <% if (a) { %>
+              — selected <strong><%= a.selected || '—' %></strong>,
+              correct <strong><%= a.correct %></strong>
+              <span class="<%= a.isCorrect ? 'status-yes' : 'status-no' %>"><%= a.isCorrect ? '✓ correct' : (tr.submittedAt ? '✗ incorrect' : '') %></span>
+            <% } %>
+          </div>
+        </div>
+      <% }) %>
+      <% section.short.forEach(q => { const a = findShort(tr, q.number); %>
+        <div class="short-question">
+          <div class="mc-stem">Q<%= q.number %> <span class="muted">(<%= a ? a.wordCount : 0 %>/<%= q.wordLimit %> words, max <%= q.maxScore %> pts)</span></div>
+          <p style="white-space:pre-wrap; background:var(--paper-alt); padding:12px; border-radius:8px;"><%= a && a.text ? a.text : '(no answer)' %></p>
+          <% if (a) { %>
+            <form method="POST" action="/admin/short-answers/<%= a.id %>/score" style="display:flex; gap:8px; align-items:center;">
+              <label style="margin:0; font-weight:400;">Score (0–<%= q.maxScore %>):</label>
+              <input type="number" name="score" min="0" max="<%= q.maxScore %>" value="<%= a.manualScore === null ? '' : a.manualScore %>" style="width:70px;">
+              <button type="submit" class="btn-secondary">Save</button>
+            </form>
+          <% } %>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+
+  <% if (pre && subjectContent) { renderTest('Pre-Test', pre, subjectContent.application); } %>
+  <% if (post && subjectContent) { renderTest('Post-Test', post, subjectContent.application); } %>
+  <% if (synth && subjectContent) { renderTest('Synthesis Test', synth, subjectContent.synthesis); } %>
+
+  <div class="card">
+    <h2>Chat transcript</h2>
+    <% if (participant.group === 'A') { %>
+      <p class="muted">Group A has no AI chat.</p>
+    <% } else if (!participant.chatMessages.length) { %>
+      <p class="muted">No chat messages yet.</p>
+    <% } %>
+    <% participant.chatMessages.forEach(m => { %>
+      <div class="chat-transcript-row">
+        <div>
+          <span class="badge badge-<%= m.role === 'user' ? 'B' : 'C' %>"><%= m.role %></span>
+          <span class="muted"><%= new Date(m.createdAt).toLocaleString() %></span>
+          <p style="white-space:pre-wrap; margin-top:6px;"><%= m.content %></p>
+        </div>
+        <% if (m.role === 'user') { %>
+          <select class="tag-select" data-message-id="<%= m.id %>">
+            <option value="" <%= !m.tag ? 'selected' : '' %>>untagged</option>
+            <option value="mechanism-seeking" <%= m.tag === 'mechanism-seeking' ? 'selected' : '' %>>mechanism-seeking</option>
+            <option value="answer-seeking" <%= m.tag === 'answer-seeking' ? 'selected' : '' %>>answer-seeking</option>
+          </select>
+        <% } %>
+      </div>
+    <% }) %>
+  </div>
+
+  <% if (participant.group === 'A') { %>
+    <div class="card">
+      <h2>Search queries</h2>
+      <% if (!participant.searchQueries.length) { %>
+        <p class="muted">No searches logged yet.</p>
+      <% } %>
+      <% participant.searchQueries.forEach(q => { %>
+        <div class="chat-transcript-row">
+          <div>
+            <span class="muted"><%= new Date(q.createdAt).toLocaleString() %></span>
+            <p style="white-space:pre-wrap; margin-top:6px;"><%= q.query %></p>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+<script src="/js/admin.js"></script>
+<%- include('../partials/foot') %>

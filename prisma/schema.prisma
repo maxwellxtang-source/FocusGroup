@@ -1,0 +1,131 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Subject {
+  BE
+  QM
+}
+
+enum Group {
+  A
+  B
+  C
+}
+
+enum TestType {
+  PRE
+  POST
+  SYNTHESIS
+}
+
+model Participant {
+  id           String    @id @default(cuid())
+  code         String    @unique
+  name         String
+  email        String?
+  consentAt    DateTime?
+  subject      Subject?
+  group        Group?
+  createdAt    DateTime  @default(now())
+
+  survey        PreScreenSurvey?
+  testResponses TestResponse[]
+  chatMessages  ChatMessage[]
+  searchQueries SearchQuery[]
+  guideView     GuideView?
+  studySession  StudySession?
+}
+
+model PreScreenSurvey {
+  id                 String      @id @default(cuid())
+  participantId      String      @unique
+  participant        Participant @relation(fields: [participantId], references: [id])
+  aiFrequency        String
+  aiExamplePrompt    String?
+  beFamiliarity      Int
+  qmFamiliarity      Int
+  submittedAt        DateTime    @default(now())
+}
+
+model TestResponse {
+  id            String        @id @default(cuid())
+  participantId String
+  participant   Participant   @relation(fields: [participantId], references: [id])
+  type          TestType
+  startedAt     DateTime?
+  submittedAt   DateTime?
+
+  mcAnswers    McAnswer[]
+  shortAnswers ShortAnswer[]
+
+  @@unique([participantId, type])
+}
+
+model McAnswer {
+  id             String       @id @default(cuid())
+  testResponseId String
+  testResponse   TestResponse @relation(fields: [testResponseId], references: [id])
+  questionNumber Int
+  selected       String?
+  correct        String
+  isCorrect      Boolean?
+  answeredAt     DateTime?
+
+  @@unique([testResponseId, questionNumber])
+}
+
+model ShortAnswer {
+  id             String       @id @default(cuid())
+  testResponseId String
+  testResponse   TestResponse @relation(fields: [testResponseId], references: [id])
+  questionNumber Int
+  text           String?
+  wordCount      Int?
+  wordLimit      Int
+  maxScore       Int
+  manualScore    Int?
+  answeredAt     DateTime?
+
+  @@unique([testResponseId, questionNumber])
+}
+
+model ChatMessage {
+  id            String      @id @default(cuid())
+  participantId String
+  participant   Participant @relation(fields: [participantId], references: [id])
+  role          String
+  content       String
+  tag           String?
+  createdAt     DateTime    @default(now())
+}
+
+model SearchQuery {
+  id            String      @id @default(cuid())
+  participantId String
+  participant   Participant @relation(fields: [participantId], references: [id])
+  query         String
+  createdAt     DateTime    @default(now())
+}
+
+model GuideView {
+  id              String      @id @default(cuid())
+  participantId   String      @unique
+  participant     Participant @relation(fields: [participantId], references: [id])
+  openedAt        DateTime?
+  scrolledToEndAt DateTime?
+}
+
+model StudySession {
+  id            String      @id @default(cuid())
+  participantId String      @unique
+  participant   Participant @relation(fields: [participantId], references: [id])
+  startedAt     DateTime?
+  endsAt        DateTime?
+  endedAt       DateTime?
+}

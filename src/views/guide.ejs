@@ -1,0 +1,55 @@
+<%- include('partials/head') %>
+<div class="container">
+  <div class="card">
+    <h1><%= guide.title %></h1>
+    <p class="subtitle"><%= guide.subtitle %></p>
+
+    <% guide.intro.forEach(p => { %><p><%= p %></p><% }) %>
+
+    <div class="principle" style="border-color: var(--red); background: var(--red-light);">
+      <h3><%= guide.ruleThatMattersMost.heading %></h3>
+      <% guide.ruleThatMattersMost.body.forEach(p => { %><p><%= p %></p><% }) %>
+    </div>
+
+    <h2>The Five Principles</h2>
+    <% guide.principles.forEach(p => { %>
+      <div class="principle">
+        <h3><%= p.number %> — <%= p.title %></h3>
+        <p style="white-space:pre-wrap;"><%= p.body %></p>
+        <div class="example-bad">✗ &nbsp;<%= p.bad %></div>
+        <div class="example-good">✓ &nbsp;<%= p.good %></div>
+      </div>
+    <% }) %>
+
+    <h2>Sample Prompts for This Test — <%= subject.label %></h2>
+    <% guide.samplePrompts[subject.key].forEach(sp => { %>
+      <p><strong><%= sp.label %>:</strong><br><%= sp.text %></p>
+    <% }) %>
+
+    <h2>Hard Synthesis Questions to Work Through</h2>
+    <p><%= guide.hardQuestions.intro %></p>
+    <ol>
+      <% guide.hardQuestions.howTo.forEach(step => { %><li><%= step %></li><% }) %>
+    </ol>
+    <ol>
+      <% guide.hardQuestions[subject.key].forEach(q => { %><li><%= q %></li><% }) %>
+    </ol>
+
+    <p style="margin-top:24px; font-weight:600;"><%= guide.closing %></p>
+
+    <div id="guide-end-marker"></div>
+
+    <div style="margin-top:28px; text-align:center;">
+      <% if (duringStudy && alreadyCompleted) { %>
+        <a href="/study" class="btn">Back to Study</a>
+      <% } else { %>
+        <form method="POST" action="/guide/continue">
+          <button type="submit" id="continue-btn" <%= alreadyCompleted ? '' : 'disabled' %>>Continue to Study</button>
+          <p class="hint" id="continue-hint" <%= alreadyCompleted ? 'style="display:none;"' : '' %>>Scroll to the end of this guide to continue.</p>
+        </form>
+      <% } %>
+    </div>
+  </div>
+</div>
+<script src="/js/guide.js"></script>
+<%- include('partials/foot') %>

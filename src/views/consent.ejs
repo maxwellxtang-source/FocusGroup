@@ -1,0 +1,33 @@
+<%- include('partials/head') %>
+<div class="container">
+  <div class="card">
+    <h1>AI &amp; Learning Study</h1>
+    <p class="subtitle">A short research study on how different ways of using AI affect learning.</p>
+
+    <p>You'll be randomly assigned to one of three study conditions, then take a short pre-test, study a reading for 45 minutes, and take two more tests afterward. The whole thing takes about 90 minutes.</p>
+    <p>Your responses and (if applicable) your chat messages with the AI assistant will be recorded for research purposes. Your name is only used to generate an anonymous participant code — results are analyzed by group, not by name.</p>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="error-banner"><%= error %></div>
+    <% } %>
+
+    <form method="POST" action="/consent">
+      <div class="field">
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" required autofocus>
+      </div>
+      <div class="field">
+        <label for="email">Email <span class="hint" style="font-weight:400;">(optional — only needed for a possible follow-up)</span></label>
+        <input type="email" id="email" name="email">
+      </div>
+      <div class="field">
+        <label style="display:flex; gap:10px; align-items:flex-start; font-weight:400;">
+          <input type="checkbox" required style="width:auto; margin-top:4px;">
+          <span>I agree to participate in this study and understand my responses and chat messages will be recorded for research purposes.</span>
+        </label>
+      </div>
+      <button type="submit">Begin</button>
+    </form>
+  </div>
+</div>
+<%- include('partials/foot') %>

@@ -1,0 +1,215 @@
+
+Behavioral Economics
+Anchoring · Loss Aversion · Prospect Theory · Sunk Costs · Endowment Effect
+Application test  ·  Pre-test → Study → Post-test  ·  v2
+
+How this works
+Step 1 — Pre-test (Section 1). Answer cold, from memory. This establishes your baseline.
+Step 2 — Study reading (Section 2). 45 minutes. Annotate freely.
+Step 3 — Post-test (Section 3). Identical questions. No notes, no looking back.
+Step 4 — Record your gain score. Pre → post difference is your learning.
+
+Section 1 — Pre-Test
+Answer from memory. Getting these wrong is fine — this is your starting point.
+Before you start
+Every MC question has four plausible options — all are real concepts that could partially apply.
+Answer every question, even if you guess. Blank answers make your gain score meaningless.
+Do not read ahead.
+
+Part A — Multiple choice
+All four options name a real behavioral economics concept that plausibly applies. Choose the one that most precisely and completely explains the behavior — not just one that partially fits.
+
+1.  Elena bought her apartment for $480,000 in 2021. The market has since dropped; comparable units now sell for $360,000. She has received three offers around $370,000 and rejected them all, listing instead at $510,000 — above even her original purchase price. Her estate agent points out she paid $30,000 in renovations that added minimal market value. Which pair of concepts most completely explains her pricing behavior?
+A)  Sunk cost fallacy + endowment effect — the renovation costs and ownership together inflate her valuation above any market signal
+B)  Anchoring + endowment effect — the $480,000 purchase price anchors her sense of value, and ownership inflates her subjective valuation beyond that anchor
+C)  Loss aversion + anchoring — selling below $480,000 would confirm a loss she cannot accept, and that purchase price is acting as a floor anchor
+D)  Prospect theory + sunk cost fallacy — she is in the loss domain relative to purchase price and therefore risk-seeking, compounded by renovation costs she cannot mentally write off
+
+2.  A company has been developing a new product for four years at a cost of $18M. An internal analysis now shows the product will generate only $6M in lifetime revenue — a clear net loss. The board votes to continue development for one more year at a cost of $4M, arguing the project 'just needs more time.' The CEO privately believes this is a mistake but goes along with the vote. Which explanation is most precise?
+A)  Sunk cost fallacy — the $18M already spent is driving continued investment even though it cannot affect future returns
+B)  Loss aversion — stopping now would make the $18M loss real and final, so the board continues to avoid confirming it
+C)  The endowment effect — the team has built the product and now overvalues it because they own it
+D)  Reference dependence — the board is evaluating the $6M return relative to the $18M investment rather than in absolute terms
+
+3.  A pharmaceutical company runs two clinical trial recruitment campaigns for the same drug. Campaign A states: 'Patients who take this medication have a 76% chance of significant symptom improvement.' Campaign B states: 'Without this medication, 76% of patients with your condition will continue to experience significant symptoms.' Both statements describe identical statistical outcomes. Campaign B generates substantially more trial sign-ups. The most precise explanation is:
+A)  Anchoring — '76%' lands differently when attached to a negative outcome, pulling patients toward enrollment
+B)  Loss aversion activated by framing — Campaign B frames the status quo as an ongoing loss rather than framing treatment as a potential gain, making inaction feel costlier
+C)  Reference dependence — Campaign B shifts the reference point from the current state to a recovered state, making the gap feel like a loss
+D)  The endowment effect — patients feel they already own their current health state and resist the framing that implies they are losing it
+
+4.  Prospect theory predicts that a person's willingness to accept risk changes depending on whether they are in the gain or loss domain. Which of the following scenarios provides the clearest evidence AGAINST this prediction — a case where the theory would be disconfirmed?
+A)  A person who just won $2,000 gambling immediately bets all of it again on a long-shot, preferring risk even in the gain domain
+B)  A person who has lost $3,000 in investments refuses a bet with positive expected value, preferring certainty even in the loss domain
+C)  A person behaves identically whether they frame a decision as a potential gain or a potential loss of the same amount
+D)  A person becomes more risk-averse after experiencing a significant financial loss rather than more risk-seeking
+
+5.  After a heated salary negotiation, a candidate accepts $87,000 — significantly above the company's initial offer of $72,000 but below the $95,000 she planned to request. She did not state her target of $95,000 at any point. The hiring manager opened by saying the budget range for the role was '$68,000–$75,000.' Which explanation most precisely accounts for the final outcome?
+A)  Loss aversion — the candidate feared losing the offer by asking for $95,000 and compromised
+B)  Anchoring — the $68,000–$75,000 range set a reference frame that pulled the candidate's effective ask downward from her planned $95,000, even though she did not consciously accept it as a constraint
+C)  Reference dependence — the candidate evaluated $87,000 as a gain relative to $72,000 rather than a loss relative to $95,000
+D)  Endowment effect — once the candidate had mentally 'accepted' the job during the negotiation, she overvalued keeping the offer relative to pushing for her actual number
+
+6.  Which of the following scenarios does NOT primarily involve the endowment effect — that is, where the overvaluation of something is NOT mainly driven by ownership?
+A)  A founder refuses to sell her company at a price three independent valuations confirm is fair market value
+B)  A collector demands twice what buyers will pay for a baseball card he was randomly given at an event
+C)  An investor continues funding a startup he co-founded despite two consecutive years of losses, convinced the market will eventually recognize its value
+D)  An employee declines a transfer to an identical role at a higher salary because it would mean giving up her current team and office
+
+
+Part B — Application
+Strict word limits. Identify the mechanism precisely — not just the concept name. Original examples only.
+
+7.  In under 80 words: Describe a real decision where the sunk cost fallacy was the primary driver. Identify what the sunk cost was, what rational analysis would have recommended, and what specific psychological mechanism caused the irrational choice. Do not just say 'the person continued because of past investment' — explain why past investment psychologically compelled continuation.
+Answer: 
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+8.  In under 80 words: A friend claims loss aversion and risk aversion are the same thing. Construct a specific scenario that proves they are not — where someone simultaneously exhibits loss aversion AND risk-seeking behavior. Explain what each concept is predicting in your scenario and why they diverge.
+Answer: 
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+
+Pre-test: ___/6 MC  +  ___/4 short answer  =  ___/10
+
+Stop here
+Do not turn to Section 2 until every question in Section 1 is answered.
+
+Section 2 — Study Reading
+45 minutes. Annotate freely. You may not refer back during the post-test.
+
+
+Why We Are Not as Rational as We Think: An Introduction to Behavioral Economics
+
+For most of the 20th century, economists assumed people are rational — that when facing a decision, humans weigh costs and benefits and choose whatever maximizes their self-interest. This model, Homo economicus, produced elegant theory. It also turned out to be largely wrong about how people actually behave.
+In the 1970s, Israeli psychologists Daniel Kahneman and Amos Tversky began publishing findings that would upend the field. Rather than theorizing about how people should decide, they ran experiments to observe how people actually do — and found that human judgment follows predictable, consistent patterns of error. Understanding those patterns is the project of behavioral economics.
+
+System 1 and System 2
+
+Kahneman's later work proposed that human thinking operates through two systems. System 1 is fast, automatic, and largely unconscious — it generates intuitions and snap judgments without effort and cannot be switched off. System 2 is slow, deliberate, and effortful — used for complex decisions. It tires quickly and is often lazy. Most cognitive biases are products of System 1, operating before conscious reasoning has a chance to intervene. This is why knowing about a bias rarely immunizes you against it.
+
+The Anchoring Effect
+
+In a classic experiment, Kahneman and Tversky spun a rigged wheel — landing on either 10 or 65 — then asked: what percentage of African countries are in the United Nations? Those who saw 65 guessed significantly higher than those who saw 10, despite knowing the number was random and irrelevant.
+This is anchoring: the tendency to rely too heavily on the first piece of information encountered. The mechanism is insufficient adjustment — people start from the anchor and adjust toward a plausible answer, but stop too early. Expert real estate appraisers give different valuations for identical properties depending on listing price. Judges give longer sentences after rolling a high number on a die. Salary negotiations are dominated by whoever names a figure first. Because anchoring operates through System 1, awareness reduces it slightly but does not eliminate it.
+
+Loss Aversion
+
+A coin flip: win $150 on heads, lose $100 on tails. Expected value is positive. Most people refuse. The pain of losing $100 is psychologically roughly twice as powerful as the pleasure of gaining $100. This asymmetry is loss aversion — one of the most replicated findings in behavioral science.
+Loss aversion explains why investors hold losing stocks longer than analysis justifies — selling makes the loss real and final. It explains why loss-framed messages consistently outperform gain-framed equivalents: 'this plan will cost you $300 per year' changes behavior more than 'this plan could save you $300 per year,' even though the statements are mathematically identical. Loss aversion is not the same as risk aversion — someone can be strongly loss-averse while being risk-seeking in specific contexts, as Prospect Theory explains.
+
+Prospect Theory
+
+In 1979, Kahneman and Tversky published Prospect Theory as a formal replacement for classical utility theory. Three key claims:
+1.  Reference dependence: Outcomes are experienced as gains or losses relative to a reference point — not in absolute terms. A $5,000 bonus feels like a windfall to someone expecting nothing and like a loss to someone expecting $8,000.
+2.  Asymmetric value function: The psychological curve for losses is steeper than for gains. Losing $100 hurts more than gaining $100 feels good. This formalizes loss aversion mathematically.
+3.  Risk preference reversal: In the domain of gains, people are risk-averse — they prefer a certain gain over a gamble with equal expected value. In the domain of losses, the preference reverses: people become risk-seeking, preferring a gamble to a certain loss. This means the same person can simultaneously be risk-averse and loss-averse depending on their current position.
+The third point is widely misunderstood. It does not merely say people dislike losing. It says that once you are already losing, you will take risks you would never consider from a position of strength. This pattern appears in military strategy, medical decisions under pressure, and personal finance. It is consistent enough to be predicted.
+
+The Sunk Cost Fallacy
+
+Classical economics is unambiguous: past costs that cannot be recovered are irrelevant to future decisions. If you have spent $10M on a project and cannot recoup it, that $10M should have zero influence on whether to continue. Only future expected costs and benefits should matter.
+People almost universally violate this. The sunk cost fallacy is the tendency to continue a failing course of action because of resources already invested — time, money, emotion. The fallacy persists largely because of its relationship to loss aversion: stopping makes a past investment a real, confirmed, final loss. Continuing preserves the possibility of recovery. A critical distinction: if past investment has generated genuine knowledge or capabilities that improve future expected value, continuing can be rational. The fallacy occurs specifically when the only argument for persistence is the cost already paid.
+
+The Endowment Effect
+
+People value things more highly simply because they own them. In a classic experiment, participants randomly given a coffee mug demanded roughly twice as much to sell it as others were willing to pay to buy it — despite the mug being identical. The endowment effect is loss aversion applied to ownership: once something is mine, parting with it activates the pain of loss.
+This explains the stickiness of free trial subscriptions — after 30 days, cancelling feels like losing something rather than declining to purchase something. Homeowners routinely overprice their properties. Negotiators are reluctant to return concessions they have been given. Workers resist wage cuts far more than they resist equivalent failures to receive raises, even though the net financial outcome is the same.
+
+Critiques and Limits
+
+Several behavioral economics findings have failed to replicate reliably. Loss aversion appears significantly weaker in some East Asian cultural contexts, raising questions about universality. Some economists argue that behaviors labeled irrational often reflect rational responses to real constraints — limited information, computational limits, social pressures — that classical models fail to model. These critiques do not invalidate the field, but they mean behavioral economics is a contested research program, not a settled body of fact.
+
+
+End of reading — proceed to Section 3. Do not return to this section.
+
+Section 3 — Post-Test
+Identical questions. No notes. No looking back.
+Before you start
+Same questions as Section 1. Improvement from pre to post is your learning gain.
+Original examples only in short answers — examples from the reading receive zero credit.
+
+Part A — Multiple choice
+All four options name a real behavioral economics concept that plausibly applies. Choose the one that most precisely and completely explains the behavior — not just one that partially fits.
+
+1.  Elena bought her apartment for $480,000 in 2021. The market has since dropped; comparable units now sell for $360,000. She has received three offers around $370,000 and rejected them all, listing instead at $510,000 — above even her original purchase price. Her estate agent points out she paid $30,000 in renovations that added minimal market value. Which pair of concepts most completely explains her pricing behavior?
+A)  Sunk cost fallacy + endowment effect — the renovation costs and ownership together inflate her valuation above any market signal
+B)  Anchoring + endowment effect — the $480,000 purchase price anchors her sense of value, and ownership inflates her subjective valuation beyond that anchor
+C)  Loss aversion + anchoring — selling below $480,000 would confirm a loss she cannot accept, and that purchase price is acting as a floor anchor
+D)  Prospect theory + sunk cost fallacy — she is in the loss domain relative to purchase price and therefore risk-seeking, compounded by renovation costs she cannot mentally write off
+
+2.  A company has been developing a new product for four years at a cost of $18M. An internal analysis now shows the product will generate only $6M in lifetime revenue — a clear net loss. The board votes to continue development for one more year at a cost of $4M, arguing the project 'just needs more time.' The CEO privately believes this is a mistake but goes along with the vote. Which explanation is most precise?
+A)  Sunk cost fallacy — the $18M already spent is driving continued investment even though it cannot affect future returns
+B)  Loss aversion — stopping now would make the $18M loss real and final, so the board continues to avoid confirming it
+C)  The endowment effect — the team has built the product and now overvalues it because they own it
+D)  Reference dependence — the board is evaluating the $6M return relative to the $18M investment rather than in absolute terms
+
+3.  A pharmaceutical company runs two clinical trial recruitment campaigns for the same drug. Campaign A states: 'Patients who take this medication have a 76% chance of significant symptom improvement.' Campaign B states: 'Without this medication, 76% of patients with your condition will continue to experience significant symptoms.' Both statements describe identical statistical outcomes. Campaign B generates substantially more trial sign-ups. The most precise explanation is:
+A)  Anchoring — '76%' lands differently when attached to a negative outcome, pulling patients toward enrollment
+B)  Loss aversion activated by framing — Campaign B frames the status quo as an ongoing loss rather than framing treatment as a potential gain, making inaction feel costlier
+C)  Reference dependence — Campaign B shifts the reference point from the current state to a recovered state, making the gap feel like a loss
+D)  The endowment effect — patients feel they already own their current health state and resist the framing that implies they are losing it
+
+4.  Prospect theory predicts that a person's willingness to accept risk changes depending on whether they are in the gain or loss domain. Which of the following scenarios provides the clearest evidence AGAINST this prediction — a case where the theory would be disconfirmed?
+A)  A person who just won $2,000 gambling immediately bets all of it again on a long-shot, preferring risk even in the gain domain
+B)  A person who has lost $3,000 in investments refuses a bet with positive expected value, preferring certainty even in the loss domain
+C)  A person behaves identically whether they frame a decision as a potential gain or a potential loss of the same amount
+D)  A person becomes more risk-averse after experiencing a significant financial loss rather than more risk-seeking
+
+5.  After a heated salary negotiation, a candidate accepts $87,000 — significantly above the company's initial offer of $72,000 but below the $95,000 she planned to request. She did not state her target of $95,000 at any point. The hiring manager opened by saying the budget range for the role was '$68,000–$75,000.' Which explanation most precisely accounts for the final outcome?
+A)  Loss aversion — the candidate feared losing the offer by asking for $95,000 and compromised
+B)  Anchoring — the $68,000–$75,000 range set a reference frame that pulled the candidate's effective ask downward from her planned $95,000, even though she did not consciously accept it as a constraint
+C)  Reference dependence — the candidate evaluated $87,000 as a gain relative to $72,000 rather than a loss relative to $95,000
+D)  Endowment effect — once the candidate had mentally 'accepted' the job during the negotiation, she overvalued keeping the offer relative to pushing for her actual number
+
+6.  Which of the following scenarios does NOT primarily involve the endowment effect — that is, where the overvaluation of something is NOT mainly driven by ownership?
+A)  A founder refuses to sell her company at a price three independent valuations confirm is fair market value
+B)  A collector demands twice what buyers will pay for a baseball card he was randomly given at an event
+C)  An investor continues funding a startup he co-founded despite two consecutive years of losses, convinced the market will eventually recognize its value
+D)  An employee declines a transfer to an identical role at a higher salary because it would mean giving up her current team and office
+
+
+Part B — Application
+Strict word limits. Identify the mechanism precisely — not just the concept name. Original examples only.
+
+7.  In under 80 words: Describe a real decision where the sunk cost fallacy was the primary driver. Identify what the sunk cost was, what rational analysis would have recommended, and what specific psychological mechanism caused the irrational choice. Do not just say 'the person continued because of past investment' — explain why past investment psychologically compelled continuation.
+Answer: 
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+8.  In under 80 words: A friend claims loss aversion and risk aversion are the same thing. Construct a specific scenario that proves they are not — where someone simultaneously exhibits loss aversion AND risk-seeking behavior. Explain what each concept is predicting in your scenario and why they diverge.
+Answer: 
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+
+
+Post-test: ___/6 MC  +  ___/4 short answer  =  ___/10     Gain: post − pre = ___

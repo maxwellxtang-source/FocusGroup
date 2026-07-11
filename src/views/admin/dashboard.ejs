@@ -1,0 +1,48 @@
+<%- include('../partials/head') %>
+<div class="container" style="max-width: 1000px;">
+  <div class="top-nav">
+    <h1 style="margin:0;">Researcher Dashboard</h1>
+    <div>
+      <a href="/admin/stats" class="btn-secondary btn">Group stats</a>
+      <a href="/admin/export.csv" class="btn-secondary btn">Export CSV</a>
+      <form method="POST" action="/admin/logout" style="display:inline;">
+        <button type="submit" class="btn-secondary">Log out</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card" style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Subject</th>
+          <th>Group</th>
+          <th>Survey</th>
+          <th>Pre-test</th>
+          <th>Post-test</th>
+          <th>Synthesis</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% rows.forEach(r => { const p = r.participant; %>
+          <tr>
+            <td><%= p.code %></td>
+            <td><%= p.subject || '—' %></td>
+            <td><% if (p.group) { %><span class="badge badge-<%= p.group %>"><%= p.group %></span><% } else { %>—<% } %></td>
+            <td class="<%= p.survey ? 'status-yes' : 'status-no' %>"><%= p.survey ? 'Done' : 'Pending' %></td>
+            <td class="<%= r.preSubmitted ? 'status-yes' : 'status-no' %>"><%= r.preSubmitted ? 'Done' : 'Pending' %></td>
+            <td class="<%= r.postSubmitted ? 'status-yes' : 'status-no' %>"><%= r.postSubmitted ? 'Done' : 'Pending' %></td>
+            <td class="<%= r.synthSubmitted ? 'status-yes' : 'status-no' %>"><%= r.synthSubmitted ? 'Done' : 'Pending' %></td>
+            <td><a href="/admin/participants/<%= p.id %>">View →</a></td>
+          </tr>
+        <% }) %>
+        <% if (!rows.length) { %>
+          <tr><td colspan="8" class="muted">No participants yet.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('../partials/foot') %>

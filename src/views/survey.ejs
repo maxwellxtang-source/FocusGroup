@@ -1,0 +1,55 @@
+<%- include('partials/head') %>
+<div class="container">
+  <div class="card">
+    <h1>Before we begin</h1>
+    <p class="subtitle">A few quick questions — these help us balance study groups fairly. There are no right or wrong answers.</p>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="error-banner"><%= error %></div>
+    <% } %>
+
+    <form method="POST" action="/survey">
+      <div class="field">
+        <label for="aiFrequency">How often do you use AI tools (like ChatGPT or Claude)?</label>
+        <select id="aiFrequency" name="aiFrequency" required>
+          <option value="">Choose one…</option>
+          <option value="never">Never</option>
+          <option value="rarely">Rarely</option>
+          <option value="monthly">A few times a month</option>
+          <option value="weekly">A few times a week</option>
+          <option value="daily">Daily</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="aiExamplePrompt">If you've used AI before, paste or write an example of something you've asked it. <span class="hint" style="font-weight:400;">(optional)</span></label>
+        <textarea id="aiExamplePrompt" name="aiExamplePrompt" placeholder="e.g. &quot;explain photosynthesis&quot;"></textarea>
+      </div>
+
+      <div class="field">
+        <label>How familiar are you with behavioral economics? (1 = never heard of it, 5 = know it well)</label>
+        <div style="display:flex; gap:16px;">
+          <% for (let i = 1; i <= 5; i++) { %>
+            <label style="display:flex; align-items:center; gap:6px; font-weight:400;">
+              <input type="radio" name="beFamiliarity" value="<%= i %>" required style="width:auto;"> <%= i %>
+            </label>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>How familiar are you with quantum mechanics? (1 = never heard of it, 5 = know it well)</label>
+        <div style="display:flex; gap:16px;">
+          <% for (let i = 1; i <= 5; i++) { %>
+            <label style="display:flex; align-items:center; gap:6px; font-weight:400;">
+              <input type="radio" name="qmFamiliarity" value="<%= i %>" required style="width:auto;"> <%= i %>
+            </label>
+          <% } %>
+        </div>
+      </div>
+
+      <button type="submit">Continue</button>
+    </form>
+  </div>
+</div>
+<%- include('partials/foot') %>

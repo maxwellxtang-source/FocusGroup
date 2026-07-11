@@ -1,0 +1,45 @@
+<%- include('../partials/head') %>
+<div class="container">
+  <div class="top-nav">
+    <a href="/admin">← Back to dashboard</a>
+  </div>
+  <div class="card">
+    <h1>Group Statistics</h1>
+    <p class="subtitle">Averages across submitted tests only.</p>
+
+    <table style="margin-bottom:28px;">
+      <thead>
+        <tr><th>Group</th><th>n</th><th>Avg application gain</th><th>Avg synthesis score</th></tr>
+      </thead>
+      <tbody>
+        <% stats.forEach(s => { %>
+          <tr>
+            <td><span class="badge badge-<%= s.group %>">Group <%= s.group %></span></td>
+            <td><%= s.n %></td>
+            <td><%= s.avgGain === null ? '—' : s.avgGain.toFixed(2) %></td>
+            <td><%= s.avgSynthesis === null ? '—' : s.avgSynthesis.toFixed(2) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+
+    <h3>Application gain (max ±10)</h3>
+    <% stats.forEach(s => { const pct = s.avgGain === null ? 0 : Math.max(0, Math.min(100, ((s.avgGain + 10) / 20) * 100)); %>
+      <div class="bar-row">
+        <div class="bar-label">Group <%= s.group %></div>
+        <div class="bar-track"><div class="bar" style="width: <%= pct %>%;"></div></div>
+        <div class="bar-value"><%= s.avgGain === null ? '—' : s.avgGain.toFixed(2) %></div>
+      </div>
+    <% }) %>
+
+    <h3 style="margin-top:24px;">Synthesis score (out of 14)</h3>
+    <% stats.forEach(s => { const pct = s.avgSynthesis === null ? 0 : (s.avgSynthesis / 14) * 100; %>
+      <div class="bar-row">
+        <div class="bar-label">Group <%= s.group %></div>
+        <div class="bar-track"><div class="bar" style="width: <%= pct %>%; background: var(--purple);"></div></div>
+        <div class="bar-value"><%= s.avgSynthesis === null ? '—' : s.avgSynthesis.toFixed(2) %></div>
+      </div>
+    <% }) %>
+  </div>
+</div>
+<%- include('../partials/foot') %>

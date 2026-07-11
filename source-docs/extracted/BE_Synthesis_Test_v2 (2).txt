@@ -1,0 +1,96 @@
+
+Behavioral Economics
+Synthesis Test — No additional study time
+Taken immediately after the application post-test · No notes · No AI · v2
+
+What this test measures
+The application test measured whether you learned the material.
+This test measures whether you can reason with it — across concepts, under pressure, on problems the reading never addressed.
+No additional study time. The only advantage here is the depth of understanding you built during your 45 minutes.
+Do not define terms. Argue positions. Word limits are strict — precision over coverage.
+Original examples only. Any example from the reading receives zero credit.
+
+Part A — Multiple choice
+Every option is a real behavioral economics concept or argument. The correct answer requires precise reasoning that distinguishes between very similar explanations.
+
+1.  A researcher studying behavioral economics finds that participants who are told their endowment effect experiment involves coffee mugs show the standard 2:1 valuation gap between sellers and buyers. When the same experiment is run with a difficult-to-acquire limited-edition item participants had actively sought, the gap nearly disappears. Which interpretation of this finding most precisely challenges the standard endowment effect explanation?
+A)  The endowment effect is stronger for ordinary items than for valued ones, contradicting the loss aversion explanation
+B)  The finding suggests the endowment effect may partly reflect uncertainty about market value rather than loss aversion — when participants already know how much they want the item, arbitrary ownership adds less psychological weight
+C)  The finding shows that the endowment effect only applies when items are randomly assigned, not when people choose them
+D)  Loss aversion is stronger for rare items, so the gap should increase — the finding is therefore anomalous and weakens the entire framework
+
+2.  A government is considering two pension policies. Policy A automatically enrolls all workers and requires active opt-out. Policy B offers a $200 incentive to workers who actively enroll. A behavioral economist predicts Policy A will produce higher enrollment. A classical economist predicts Policy B will produce higher enrollment because it offers a concrete financial benefit. Subsequent data shows Policy A wins by a wide margin. Which claim does this most directly support?
+A)  Loss aversion — workers under Policy A fear losing the pension they technically already have
+B)  The endowment effect — workers under Policy A feel they own their enrollment and will not give it up
+C)  Default effects driven by status quo bias and loss aversion together outperform financial incentives in changing behavior — the psychological cost of actively opting out exceeds the psychological benefit of a $200 reward
+D)  Anchoring — the default enrollment figure anchors workers' sense of what is normal, making the $200 feel inadequate by comparison
+
+3.  Loss aversion predicts that people hold losing investments too long. But research also shows that investors sometimes engage in 'tax loss harvesting' — deliberately selling losing investments at year-end to generate a tax deduction, then immediately repurchasing similar assets. This behavior seems to contradict loss aversion. The most accurate characterization is:
+A)  Tax loss harvesting disproves loss aversion — if people were truly loss-averse, they would never voluntarily realize a loss
+B)  Tax loss harvesting is consistent with loss aversion if investors reframe the sale as 'gaining a tax benefit' rather than 'realizing a loss' — the reference point shifts from the asset's performance to the tax calendar, making the psychological cost of the loss feel smaller
+C)  Tax loss harvesting shows that loss aversion is purely irrational and disappears when people have financial expertise
+D)  The behavior demonstrates System 2 overriding System 1 — deliberate tax planning eliminates the automatic loss aversion response
+
+4.  A behavioral economist is asked to design a public health campaign to reduce obesity. She proposes framing the campaign around potential weight gain rather than potential weight loss — 'without exercise, the average adult gains 8 pounds per year' rather than 'regular exercise helps you lose weight.' A critic argues this approach is manipulative because it exploits a cognitive bias rather than providing honest information. The strongest defense of the economist's approach is:
+A)  Loss-framed messages are more accurate than gain-framed ones because obesity is genuinely a loss of health
+B)  Both framings describe the same statistical reality — the choice of framing is inevitable, and choosing the more effective frame is no more manipulative than choosing which true facts to emphasize; the question is not whether to use framing but which frame to use
+C)  Exploiting cognitive biases is acceptable when the outcome is beneficial, because the ends justify the means in public health
+D)  Loss aversion evolved to protect humans from genuine threats, so activating it in health contexts is simply aligning the message with natural psychology
+
+5.  Behavioral economics has documented that people frequently make decisions that classical economics would label irrational. A philosopher argues: 'These findings do not show people are irrational — they show that classical economics has the wrong model of rationality. People are optimizing for real psychological goods like avoiding regret, maintaining identity, and preserving relationships — they are just optimizing for things the model ignores.' Which response most precisely engages with this argument?
+A)  The philosopher is wrong — behavioral economics defines irrationality objectively through expected utility violations, which are independent of what people value
+B)  The philosopher identifies a genuine unresolved tension: if loss aversion reflects a real preference for avoiding the psychological pain of loss rather than a miscalculation, it may be rational by a broader definition. The debate turns on whether rationality should be defined by consistency with expected utility theory or by whether preferences — however formed — are satisfied
+C)  The philosopher is right — behavioral economics has been systematically misinterpreted, and all apparent biases are actually rational optimizations under constraints
+D)  The philosopher confuses rationality with self-interest — behavioral economics shows people fail to maximize their own stated preferences, which is irrational by any reasonable standard
+
+
+Part B — Synthesis and argument
+Word limits are hard caps. Do not exceed them. Do not list or define — argue. Original examples only.
+
+6.  In under 80 words: Construct a single scenario where loss aversion and the sunk cost fallacy are simultaneously operating but making conflicting predictions about what the person will do. Explain what each predicts separately, identify which wins, and explain why. The scenario must be original and specific enough that a vague answer about 'not wanting to lose' would be clearly insufficient.
+Answer: 
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+7.  In under 100 words: Behavioral economics is sometimes criticized as being unfalsifiable — any behavior can be explained after the fact by picking the right combination of biases. Construct the strongest version of this critique using specific examples from the concepts you have studied, then explain what a behavioral economist would have to do differently to make the field genuinely testable.
+Answer: 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+8.  In under 150 words: A person is three years into a PhD program in a field she now realizes she does not enjoy and has poor job prospects in. She does not quit. Identify every behavioral economics concept operating in this decision — not just the most obvious one — explain the specific role each is playing, rank them by how much influence you think each has, and explain what a person who fully understood all of them would do differently.
+Answer: 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+
+
+Synthesis test: ___/5 MC  +  ___/9 short answer  =  ___/14
