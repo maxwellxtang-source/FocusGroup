@@ -14,6 +14,27 @@
     <h1><%= participant.code %></h1>
     <p class="muted"><%= participant.name %><% if (participant.email) { %> · <%= participant.email %><% } %> · Subject: <%= participant.subject || '—' %></p>
 
+    <h3>Override assignment</h3>
+    <p class="muted">Current group counts — A: <%= groupCounts.A %>, B: <%= groupCounts.B %>, C: <%= groupCounts.C %>. Changing this after the participant has started studying can be confusing for them — best done right after they finish the survey.</p>
+    <form method="POST" action="/admin/participants/<%= participant.id %>/assignment" style="display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap;">
+      <div>
+        <label for="group" style="margin-bottom:4px;">Group</label>
+        <select id="group" name="group">
+          <option value="A" <%= participant.group === 'A' ? 'selected' : '' %>>A — No AI</option>
+          <option value="B" <%= participant.group === 'B' ? 'selected' : '' %>>B — Free AI</option>
+          <option value="C" <%= participant.group === 'C' ? 'selected' : '' %>>C — Guided AI</option>
+        </select>
+      </div>
+      <div>
+        <label for="subject" style="margin-bottom:4px;">Subject</label>
+        <select id="subject" name="subject">
+          <option value="BE" <%= participant.subject === 'BE' ? 'selected' : '' %>>Behavioral Economics</option>
+          <option value="QM" <%= participant.subject === 'QM' ? 'selected' : '' %>>Quantum Mechanics</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-secondary">Save override</button>
+    </form>
+
     <% if (participant.survey) { %>
       <h3>Pre-screening survey</h3>
       <p class="muted">

@@ -82,6 +82,15 @@ router.get(
     const gain = preScore && postScore ? postScore.total - preScore.total : null;
     const subjectContent = participant.subject ? getSubject(participant.subject) : null;
 
+    const grouped = await prisma.participant.findMany({
+      where: { group: { not: null } },
+      select: { group: true },
+    });
+    const groupCounts = { A: 0, B: 0, C: 0 };
+    grouped.forEach((p) => {
+      groupCounts[p.group] += 1;
+    });
+
     res.render("admin/participant", {
       title: `Participant — ${participant.code}`,
       participant,
@@ -93,7 +102,23 @@ router.get(
       synthScore,
       gain,
       subjectContent,
+      groupCounts,
     });
+  })
+);
+
+router.post(
+  "/participants/:id/assignment",
+  ah(async (req, res) => {
+    const { group, subject } = req.body;
+    if (!["A", "B", "C"].includes(group) || !["BE", "QM"].includes(subject)) {
+      return res.status(400).send("Invalid group or subject");
+    }
+    await prisma.participant.update({
+      where: { id: req.params.id },
+      data: { group, subject },
+    });
+    res.redirect(`/admin/participants/${req.params.id}`);
   })
 );
 
