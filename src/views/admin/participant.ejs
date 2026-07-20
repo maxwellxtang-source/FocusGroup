@@ -64,6 +64,23 @@
         <tr><th>Synthesis</th><td><%= fmtScore(synthScore) %></td></tr>
       </tbody>
     </table>
+
+    <h3>Integrity signals</h3>
+    <p class="muted">"Away" counts tab-switches or window blurs during that phase. Neither blocks anything — use this to flag sessions worth a closer look, not as automatic proof of cheating.</p>
+    <table>
+      <thead>
+        <tr><th>Phase</th><th>Times away</th><th>Fullscreen exits</th></tr>
+      </thead>
+      <tbody>
+        <% ['pretest', 'study', 'posttest', 'synthesis'].forEach(phase => { %>
+          <tr>
+            <td style="text-transform:capitalize;"><%= phase %></td>
+            <td class="<%= integritySummary[phase].awayCount > 0 ? 'status-no' : '' %>"><%= integritySummary[phase].awayCount %></td>
+            <td class="<%= integritySummary[phase].fullscreenExitCount > 0 ? 'status-no' : '' %>"><%= integritySummary[phase].fullscreenExitCount %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
   </div>
 
   <% function renderTest(label, tr, section) { %>

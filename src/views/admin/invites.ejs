@@ -1,0 +1,46 @@
+<%- include('../partials/head') %>
+<div class="container" style="max-width: 900px;">
+  <div class="top-nav">
+    <a href="/admin">← Back to dashboard</a>
+  </div>
+
+  <div class="card">
+    <h1>Invite Links</h1>
+    <p class="subtitle">Each link works exactly once. Generate one per participant and send it to them directly — the bare site URL won't let anyone start a session.</p>
+
+    <form method="POST" action="/admin/invites">
+      <button type="submit">Generate new invite link</button>
+    </form>
+  </div>
+
+  <div class="card" style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>Link</th>
+          <th>Created</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% invites.forEach(inv => { %>
+          <tr>
+            <td><code><%= baseUrl %>/start/<%= inv.code %></code></td>
+            <td class="muted"><%= new Date(inv.createdAt).toLocaleString() %></td>
+            <td>
+              <% if (inv.usedAt) { %>
+                <span class="status-no">Used<% if (inv.participant) { %> — <%= inv.participant.code %><% } %></span>
+              <% } else { %>
+                <span class="status-yes">Unused</span>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+        <% if (!invites.length) { %>
+          <tr><td colspan="3" class="muted">No invite links yet — generate one above.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('../partials/foot') %>

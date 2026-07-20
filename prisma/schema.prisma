@@ -34,12 +34,14 @@ model Participant {
   group        Group?
   createdAt    DateTime  @default(now())
 
-  survey        PreScreenSurvey?
-  testResponses TestResponse[]
-  chatMessages  ChatMessage[]
-  searchQueries SearchQuery[]
-  guideView     GuideView?
-  studySession  StudySession?
+  survey          PreScreenSurvey?
+  testResponses   TestResponse[]
+  chatMessages    ChatMessage[]
+  searchQueries   SearchQuery[]
+  guideView       GuideView?
+  studySession    StudySession?
+  integrityEvents IntegrityEvent[]
+  inviteCode      InviteCode?
 }
 
 model PreScreenSurvey {
@@ -119,6 +121,24 @@ model GuideView {
   participant     Participant @relation(fields: [participantId], references: [id])
   openedAt        DateTime?
   scrolledToEndAt DateTime?
+}
+
+model IntegrityEvent {
+  id            String      @id @default(cuid())
+  participantId String
+  participant   Participant @relation(fields: [participantId], references: [id])
+  phase         String
+  type          String
+  createdAt     DateTime    @default(now())
+}
+
+model InviteCode {
+  id            String       @id @default(cuid())
+  code          String       @unique
+  createdAt     DateTime     @default(now())
+  usedAt        DateTime?
+  participantId String?      @unique
+  participant   Participant? @relation(fields: [participantId], references: [id])
 }
 
 model StudySession {

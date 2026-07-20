@@ -1,65 +1,79 @@
 <%- include('partials/head') %>
-<div class="timer-bar" id="timer-bar">45:00 remaining</div>
-<div class="container container-wide">
-  <div class="top-nav">
-    <span class="badge badge-<%= group %>">Group <%= group %></span>
-    <% if (group === 'A') { %>
-      <span class="muted">Search is on the right</span>
-    <% } else if (group === 'C') { %>
-      <span class="muted">Study Chat is on the right — <a href="/guide" target="_blank" rel="noopener">reopen the AI guide</a> any time</span>
-    <% } else { %>
-      <span class="muted">Study Chat is on the right</span>
-    <% } %>
+<div class="fullscreen-gate" id="fullscreen-gate">
+  <div class="card fullscreen-gate-card">
+    <h2>Ready to study?</h2>
+    <p>This section runs in fullscreen to help you stay focused and to protect the integrity of your results. Click below to begin your 45-minute study period.</p>
+    <button id="fullscreen-begin-btn">Begin Studying</button>
   </div>
-
-  <div class="study-layout with-chat">
-    <div class="card reading-body">
-      <h1><%= subject.readingTitle %></h1>
-      <% subject.readingSections.forEach(sec => { %>
-        <% if (sec.heading) { %><h3><%= sec.heading %></h3><% } %>
-        <p><%= sec.body %></p>
-      <% }) %>
+</div>
+<div id="page-content" style="display:none;">
+  <div class="fullscreen-warning" id="fullscreen-warning" style="display:none;">
+    You've left fullscreen. <button id="fullscreen-return-btn" class="btn-secondary">Return to fullscreen</button>
+  </div>
+  <div class="timer-bar" id="timer-bar">45:00 remaining</div>
+  <div class="container container-wide">
+    <div class="top-nav">
+      <span class="badge badge-<%= group %>">Group <%= group %></span>
+      <% if (group === 'A') { %>
+        <span class="muted">Search is on the right</span>
+      <% } else if (group === 'C') { %>
+        <span class="muted">Study Chat is on the right — <a href="/guide" target="_blank" rel="noopener">reopen the AI guide</a> any time</span>
+      <% } else { %>
+        <span class="muted">Study Chat is on the right</span>
+      <% } %>
     </div>
 
-    <% if (group === 'A') { %>
-      <div class="card chat-panel">
-        <div class="chat-header">
-          <strong>Search</strong>
-        </div>
-        <p class="muted" style="margin-bottom:10px;">You can look things up online while you study. Each search opens in a new tab.</p>
-        <div class="chat-messages" id="search-history"></div>
-        <div class="chat-input-row">
-          <textarea id="search-input" placeholder="Search Google…" rows="1"></textarea>
-          <button id="search-btn">Search</button>
-        </div>
-        <div class="muted" id="search-error"></div>
+    <div class="study-layout with-chat">
+      <div class="card reading-body">
+        <h1><%= subject.readingTitle %></h1>
+        <% subject.readingSections.forEach(sec => { %>
+          <% if (sec.heading) { %><h3><%= sec.heading %></h3><% } %>
+          <p><%= sec.body %></p>
+        <% }) %>
       </div>
-    <% } else { %>
-      <div class="card chat-panel">
-        <div class="chat-header">
-          <strong>Study Chat</strong>
-        </div>
-        <div class="chat-messages" id="chat-messages">
-          <% chatMessages.forEach(m => { %>
-            <div class="chat-message <%= m.role %>"><%= m.content %></div>
-          <% }) %>
-        </div>
-        <div class="chat-input-row">
-          <textarea id="chat-input" placeholder="Ask a question…"></textarea>
-          <button id="chat-send">Send</button>
-        </div>
-        <div class="muted" id="chat-error"></div>
-      </div>
-    <% } %>
-  </div>
 
-  <div style="text-align:center; margin-top:24px;">
-    <button id="finish-early" class="btn-secondary">I'm finished — continue to post-test</button>
+      <% if (group === 'A') { %>
+        <div class="card chat-panel">
+          <div class="chat-header">
+            <strong>Search</strong>
+          </div>
+          <p class="muted" style="margin-bottom:10px;">You can look things up online while you study. Each search opens in a new tab.</p>
+          <div class="chat-messages" id="search-history"></div>
+          <div class="chat-input-row">
+            <textarea id="search-input" placeholder="Search Google…" rows="1"></textarea>
+            <button id="search-btn">Search</button>
+          </div>
+          <div class="muted" id="search-error"></div>
+        </div>
+      <% } else { %>
+        <div class="card chat-panel">
+          <div class="chat-header">
+            <strong>Study Chat</strong>
+          </div>
+          <div class="chat-messages" id="chat-messages">
+            <% chatMessages.forEach(m => { %>
+              <div class="chat-message <%= m.role %>"><%= m.content %></div>
+            <% }) %>
+          </div>
+          <div class="chat-input-row">
+            <textarea id="chat-input" placeholder="Ask a question…"></textarea>
+            <button id="chat-send">Send</button>
+          </div>
+          <div class="muted" id="chat-error"></div>
+        </div>
+      <% } %>
+    </div>
+
+    <div style="text-align:center; margin-top:24px;">
+      <button id="finish-early" class="btn-secondary">I'm finished — continue to post-test</button>
+    </div>
   </div>
 </div>
 <script>
   window.STUDY_ENDS_AT = "<%= endsAt %>";
+  window.INTEGRITY_PHASE = "study";
 </script>
 <script src="/js/timer.js"></script>
+<script src="/js/integrity.js"></script>
 <% if (group === 'A') { %><script src="/js/search.js"></script><% } else { %><script src="/js/chat.js"></script><% } %>
 <%- include('partials/foot') %>

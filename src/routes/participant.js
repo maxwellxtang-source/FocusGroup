@@ -1,6 +1,7 @@
 const express = require("express");
 const { prisma } = require("../db");
 const { loadParticipant, requireParticipant } = require("../middleware/participantAuth");
+const { noCache } = require("../middleware/noCache");
 const { nextStepPath, getTestResponse } = require("../lib/flow");
 const { assignGroupAndSubject } = require("../lib/assignment");
 const { slugify, uniqueCode } = require("../lib/codes");
@@ -18,9 +19,22 @@ const participantInclude = {
   studySession: true,
 };
 
+router.use(noCache);
 router.use(loadParticipant);
 
-// ---- Consent / signup ----
+// ---- Invite links / consent / signup ----
+
+router.get(
+  "/start/:code",
+  ah(async (req, res) => {
+    const invite = await prisma.inviteCode.findUnique({ where: { code: req.params.code } });
+    if (!invite || invite.usedAt) {
+      return res.status(410).render("invite-invalid", { title: "Invite link not valid" });
+    }
+    req.session.pendingInviteCode = invite.code;
+    res.redirect("/");
+  })
+);
 
 router.get(
   "/",
@@ -29,6 +43,19 @@ router.get(
       const path = nextStepPath(req.participant);
       if (path !== "/") return res.redirect(path);
     }
+
+    if (!req.session.pendingInviteCode) {
+      return res.status(403).render("invite-invalid", { title: "Invite link required" });
+    }
+
+    const invite = await prisma.inviteCode.findUnique({
+      where: { code: req.session.pendingInviteCode },
+    });
+    if (!invite || invite.usedAt) {
+      req.session.pendingInviteCode = null;
+      return res.status(410).render("invite-invalid", { title: "Invite link not valid" });
+    }
+
     res.render("consent", { title: "Welcome" });
   })
 );
@@ -36,6 +63,14 @@ router.get(
 router.post(
   "/consent",
   ah(async (req, res) => {
+    const codeValue = req.session.pendingInviteCode;
+    const invite = codeValue
+      ? await prisma.inviteCode.findUnique({ where: { code: codeValue } })
+      : null;
+    if (!invite || invite.usedAt) {
+      return res.status(410).render("invite-invalid", { title: "Invite link not valid" });
+    }
+
     const { name, email } = req.body;
     if (!name || !name.trim()) {
       return res.render("consent", { title: "Welcome", error: "Please enter your name." });
@@ -49,6 +84,11 @@ router.post(
         consentAt: new Date(),
       },
     });
+    await prisma.inviteCode.update({
+      where: { id: invite.id },
+      data: { usedAt: new Date(), participantId: participant.id },
+    });
+    req.session.pendingInviteCode = null;
     req.session.participantId = participant.id;
     res.redirect("/survey");
   })
@@ -396,6 +436,33 @@ router.post(
     if (!query) return res.status(400).json({ error: "Query is empty." });
 
     await prisma.searchQuery.create({ data: { participantId: p.id, query } });
+    res.json({ ok: true });
+  })
+);
+
+// ---- Integrity signals (tab switches, fullscreen exits) ----
+
+const VALID_PHASES = ["pretest", "posttest", "synthesis", "study"];
+const VALID_EVENT_TYPES = [
+  "blur",
+  "focus",
+  "visibility_hidden",
+  "visibility_visible",
+  "fullscreen_exit",
+  "fullscreen_enter",
+];
+
+router.post(
+  "/integrity-event",
+  requireParticipant,
+  ah(async (req, res) => {
+    const { phase, type } = req.body;
+    if (!VALID_PHASES.includes(phase) || !VALID_EVENT_TYPES.includes(type)) {
+      return res.status(400).json({ ok: false });
+    }
+    await prisma.integrityEvent.create({
+      data: { participantId: req.participant.id, phase, type },
+    });
     res.json({ ok: true });
   })
 );

@@ -201,6 +201,43 @@ button:disabled {
 .timer-bar.warning { background: var(--amber); }
 .timer-bar.expired { background: var(--red); }
 
+.fullscreen-gate {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.fullscreen-gate-card {
+  max-width: 460px;
+  text-align: center;
+}
+
+.fullscreen-gate-card button {
+  margin-top: 8px;
+}
+
+.fullscreen-warning {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--red);
+  color: #fff;
+  padding: 10px 20px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.fullscreen-warning button {
+  background: #fff;
+  color: var(--red);
+  border-color: #fff;
+}
+
 .study-layout {
   display: grid;
   grid-template-columns: 1fr;

@@ -1,12 +1,16 @@
 const express = require("express");
 const { prisma } = require("../db");
 const { requireAdmin } = require("../middleware/adminAuth");
+const { noCache } = require("../middleware/noCache");
 const { computeTestScore } = require("../lib/scoring");
 const { getTestResponse } = require("../lib/flow");
 const { getSubject } = require("../content");
+const { createInviteCode } = require("../lib/inviteCodes");
 
 const router = express.Router();
 const ah = (fn) => (req, res, next) => fn(req, res, next).catch(next);
+
+router.use(noCache);
 
 router.get("/login", (req, res) => {
   res.render("admin/login", { title: "Researcher Login" });
@@ -57,6 +61,26 @@ router.get(
 );
 
 router.get(
+  "/invites",
+  ah(async (req, res) => {
+    const invites = await prisma.inviteCode.findMany({
+      orderBy: { createdAt: "desc" },
+      include: { participant: true },
+    });
+    const baseUrl = `${req.protocol}://${req.get("host")}`;
+    res.render("admin/invites", { title: "Invite Links", invites, baseUrl });
+  })
+);
+
+router.post(
+  "/invites",
+  ah(async (req, res) => {
+    await createInviteCode();
+    res.redirect("/admin/invites");
+  })
+);
+
+router.get(
   "/participants/:id",
   ah(async (req, res) => {
     const participant = await prisma.participant.findUnique({
@@ -68,6 +92,7 @@ router.get(
         studySession: true,
         chatMessages: { orderBy: { createdAt: "asc" } },
         searchQueries: { orderBy: { createdAt: "asc" } },
+        integrityEvents: { orderBy: { createdAt: "asc" } },
       },
     });
     if (!participant) return res.status(404).render("404", { title: "Not found" });
@@ -91,6 +116,18 @@ router.get(
       groupCounts[p.group] += 1;
     });
 
+    const integritySummary = {};
+    for (const phase of ["pretest", "posttest", "synthesis", "study"]) {
+      integritySummary[phase] = {
+        awayCount: participant.integrityEvents.filter(
+          (e) => e.phase === phase && (e.type === "blur" || e.type === "visibility_hidden")
+        ).length,
+        fullscreenExitCount: participant.integrityEvents.filter(
+          (e) => e.phase === phase && e.type === "fullscreen_exit"
+        ).length,
+      };
+    }
+
     res.render("admin/participant", {
       title: `Participant — ${participant.code}`,
       participant,
@@ -103,6 +140,7 @@ router.get(
       gain,
       subjectContent,
       groupCounts,
+      integritySummary,
     });
   })
 );

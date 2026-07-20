@@ -4,53 +4,69 @@
   function findShort(num) { return testResponse.shortAnswers.find(a => a.questionNumber === num); }
   const phaseLabels = { pretest: 'Pre-Test', posttest: 'Post-Test', synthesis: 'Synthesis Test' };
 %>
-<div class="container">
-  <div class="card">
-    <span class="badge" style="background:var(--paper-alt); color:var(--ink-soft);"><%= subject.label %></span>
-    <h1><%= phaseLabels[phase] %></h1>
-    <% if (phase === 'pretest') { %>
-      <p class="subtitle">Answer from memory. Getting these wrong is fine — this is your starting point. Answer every question, even if you guess.</p>
-    <% } else if (phase === 'posttest') { %>
-      <p class="subtitle">Same questions as before. No notes, no looking back at the reading. Original examples only in short answers.</p>
-    <% } else { %>
-      <p class="subtitle">No additional study time. This measures whether you can reason with the material, not just recall it. Do not define terms — argue. Original examples only.</p>
-    <% } %>
-
-    <% if (typeof error !== 'undefined' && error) { %>
-      <div class="error-banner"><%= error %></div>
-    <% } %>
-
-    <form method="POST" action="<%= submitUrl %>" id="test-form">
-      <h2>Multiple choice</h2>
-      <% section.mc.forEach(q => { const existing = findMc(q.number); %>
-        <div class="mc-question">
-          <div class="mc-stem"><%= q.number %>. <%= q.stem %></div>
-          <% Object.entries(q.options).forEach(([letter, text]) => { %>
-            <label class="mc-option">
-              <input type="radio" name="mc_<%= q.number %>" value="<%= letter %>"
-                <%= existing && existing.selected === letter ? 'checked' : '' %>>
-              <span><strong><%= letter %>)</strong> <%= text %></span>
-            </label>
-          <% }) %>
-        </div>
-      <% }) %>
-
-      <h2>Short answer</h2>
-      <% section.short.forEach(q => { const existing = findShort(q.number); %>
-        <div class="short-question">
-          <div class="mc-stem"><%= q.number %>. In under <%= q.wordLimit %> words: <%= q.prompt %></div>
-          <textarea name="short_<%= q.number %>" data-limit="<%= q.wordLimit %>" class="word-limited"><%= existing ? existing.text : '' %></textarea>
-          <div class="word-counter" data-counter-for="short_<%= q.number %>">0 / <%= q.wordLimit %> words</div>
-        </div>
-      <% }) %>
-
-      <div style="margin-top:24px;">
-        <button type="submit" id="submit-btn">Submit</button>
-        <span class="muted" id="autosave-status" style="margin-left:12px;"></span>
-      </div>
-    </form>
+<div class="fullscreen-gate" id="fullscreen-gate">
+  <div class="card fullscreen-gate-card">
+    <h2>Ready to begin?</h2>
+    <p>This section runs in fullscreen to help you stay focused and to protect the integrity of your results. Click below to begin.</p>
+    <button id="fullscreen-begin-btn">Begin <%= phaseLabels[phase] %></button>
   </div>
 </div>
+<div id="page-content" style="display:none;">
+  <div class="fullscreen-warning" id="fullscreen-warning" style="display:none;">
+    You've left fullscreen. <button id="fullscreen-return-btn" class="btn-secondary">Return to fullscreen</button>
+  </div>
+  <div class="container">
+    <div class="card">
+      <span class="badge" style="background:var(--paper-alt); color:var(--ink-soft);"><%= subject.label %></span>
+      <h1><%= phaseLabels[phase] %></h1>
+      <% if (phase === 'pretest') { %>
+        <p class="subtitle">Answer from memory. Getting these wrong is fine — this is your starting point. Answer every question, even if you guess.</p>
+      <% } else if (phase === 'posttest') { %>
+        <p class="subtitle">Same questions as before. No notes, no looking back at the reading. Original examples only in short answers.</p>
+      <% } else { %>
+        <p class="subtitle">No additional study time. This measures whether you can reason with the material, not just recall it. Do not define terms — argue. Original examples only.</p>
+      <% } %>
+
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="error-banner"><%= error %></div>
+      <% } %>
+
+      <form method="POST" action="<%= submitUrl %>" id="test-form">
+        <h2>Multiple choice</h2>
+        <% section.mc.forEach(q => { const existing = findMc(q.number); %>
+          <div class="mc-question">
+            <div class="mc-stem"><%= q.number %>. <%= q.stem %></div>
+            <% Object.entries(q.options).forEach(([letter, text]) => { %>
+              <label class="mc-option">
+                <input type="radio" name="mc_<%= q.number %>" value="<%= letter %>"
+                  <%= existing && existing.selected === letter ? 'checked' : '' %>>
+                <span><strong><%= letter %>)</strong> <%= text %></span>
+              </label>
+            <% }) %>
+          </div>
+        <% }) %>
+
+        <h2>Short answer</h2>
+        <% section.short.forEach(q => { const existing = findShort(q.number); %>
+          <div class="short-question">
+            <div class="mc-stem"><%= q.number %>. In under <%= q.wordLimit %> words: <%= q.prompt %></div>
+            <textarea name="short_<%= q.number %>" data-limit="<%= q.wordLimit %>" class="word-limited"><%= existing ? existing.text : '' %></textarea>
+            <div class="word-counter" data-counter-for="short_<%= q.number %>">0 / <%= q.wordLimit %> words</div>
+          </div>
+        <% }) %>
+
+        <div style="margin-top:24px;">
+          <button type="submit" id="submit-btn">Submit</button>
+          <span class="muted" id="autosave-status" style="margin-left:12px;"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<script>
+  window.INTEGRITY_PHASE = "<%= phase %>";
+</script>
 <script src="/js/wordcount.js"></script>
 <script src="/js/autosave.js" data-autosave-url="<%= autosaveUrl %>"></script>
+<script src="/js/integrity.js"></script>
 <%- include('partials/foot') %>
