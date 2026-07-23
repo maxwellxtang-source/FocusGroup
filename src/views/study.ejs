@@ -6,10 +6,14 @@
     <button id="fullscreen-begin-btn">Begin Studying</button>
   </div>
 </div>
-<div id="page-content" style="display:none;">
-  <div class="fullscreen-warning" id="fullscreen-warning" style="display:none;">
-    You've left fullscreen. <button id="fullscreen-return-btn" class="btn-secondary">Return to fullscreen</button>
+<div class="fullscreen-blocker" id="fullscreen-blocker" style="display:none;">
+  <div class="card fullscreen-gate-card fullscreen-blocker-card">
+    <h2>Please return to fullscreen to continue</h2>
+    <p>You've left fullscreen, so the reading and chat are paused and hidden. Your 45-minute timer keeps running while you're away. Every exit is logged with a timestamp and reviewed by the researcher — leaving repeatedly or for long periods may be flagged as academic dishonesty and could invalidate your results.</p>
+    <button id="fullscreen-return-btn">Return to fullscreen</button>
   </div>
+</div>
+<div id="page-content" style="display:none;">
   <div class="timer-bar" id="timer-bar">45:00 remaining</div>
   <div class="container container-wide">
     <div class="top-nav">

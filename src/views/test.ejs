@@ -11,10 +11,14 @@
     <button id="fullscreen-begin-btn">Begin <%= phaseLabels[phase] %></button>
   </div>
 </div>
-<div id="page-content" style="display:none;">
-  <div class="fullscreen-warning" id="fullscreen-warning" style="display:none;">
-    You've left fullscreen. <button id="fullscreen-return-btn" class="btn-secondary">Return to fullscreen</button>
+<div class="fullscreen-blocker" id="fullscreen-blocker" style="display:none;">
+  <div class="card fullscreen-gate-card fullscreen-blocker-card">
+    <h2>Please return to fullscreen to continue</h2>
+    <p>You've left fullscreen, so the test is paused and hidden. Every exit is logged with a timestamp and reviewed by the researcher — leaving repeatedly or for long periods during a test may be flagged as academic dishonesty and could invalidate your results.</p>
+    <button id="fullscreen-return-btn">Return to fullscreen</button>
   </div>
+</div>
+<div id="page-content" style="display:none;">
   <div class="container">
     <div class="card">
       <span class="badge" style="background:var(--paper-alt); color:var(--ink-soft);"><%= subject.label %></span>

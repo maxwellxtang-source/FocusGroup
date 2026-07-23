@@ -218,24 +218,31 @@ button:disabled {
   margin-top: 8px;
 }
 
-.fullscreen-warning {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: var(--red);
-  color: #fff;
-  padding: 10px 20px;
+.fullscreen-blocker {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: var(--ink);
   display: flex;
-  gap: 14px;
   align-items: center;
   justify-content: center;
-  font-weight: 600;
+  padding: 20px;
 }
 
-.fullscreen-warning button {
-  background: #fff;
+.fullscreen-blocker-card {
+  border-color: var(--red);
+}
+
+.fullscreen-blocker-card h2 {
   color: var(--red);
-  border-color: #fff;
+}
+
+.fullscreen-blocker-card button {
+  background: var(--red);
+}
+
+.fullscreen-blocker-card button:hover {
+  background: #8f1e18;
 }
 
 .study-layout {
